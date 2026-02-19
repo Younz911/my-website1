@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Undangan Pernikahan — Rizky & Nabila</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div id="curtain">
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+    <div class="curtain-center">
+      <div class="c-ornament">✦</div>
+      <p class="c-text">Membuka Undangan</p>
+      <div class="c-loader"><span></span></div>
+    </div>
+  </div>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <section id="hero">
+    <div class="ring-wrap" aria-hidden="true">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-label">— Undangan Pernikahan —</p>
+      <div class="hero-names">
+        <h1 class="name-groom">Rizky</h1>
+        <div class="name-and">
+          <span class="and-line"></span>
+          <em>&</em>
+          <span class="and-line"></span>
+        </div>
+        <h1 class="name-bride">Nabila</h1>
+      </div>
+      <p class="hero-date">
+        <span>Sabtu</span><span class="dot">◆</span>
+        <span>14 Juni 2026</span><span class="dot">◆</span>
+        <span>08.00 WIB</span>
+      </p>
+      <button class="btn-open" onclick="scrollToSection('pembuka')">
+        <span>Buka Undangan</span>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="pembuka" class="reveal-section">
+    <div class="glass-card" data-tilt>
+      <div class="gold-line top"></div>
+      <p class="arabic">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <div class="divider"><span></span><i class="orn">✦</i><span></span></div>
+      <p class="verse">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan
+        dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+      </p>
+      <p class="verse-src">— QS. Ar-Rum: 21 —</p>
+      <div class="gold-line bottom"></div>
+    </div>
+  </section>
+
+  <section id="pasangan" class="reveal-section">
+    <p class="section-label">Mempelai</p>
+    <h2 class="section-title">Yang Berbahagia</h2>
+    <div class="couple-wrap">
+      <div class="person-card" data-tilt>
+        <div class="card-glow"></div>
+        <div class="photo-frame">
+          <div class="frame-ring"></div>
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face" alt="Rizky"/>
+        </div>
+        <h3>Rizky Pratama, S.T.</h3>
+        <p class="putra-dari">Putra Pertama dari</p>
+        <p class="ortu">Bpk. H. Ahmad Fauzi<br>& Ibu Hj. Sari Dewi</p>
+      </div>
+      <div class="center-icon" aria-hidden="true">
+        <div class="ring-icon">
+          <div class="ri-outer"></div>
+          <div class="ri-inner"></div>
+          <div class="ri-gem"></div>
+        </div>
+      </div>
+      <div class="person-card" data-tilt>
+        <div class="card-glow"></div>
+        <div class="photo-frame">
+          <div class="frame-ring"></div>
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=face" alt="Nabila"/>
+        </div>
+        <h3>Nabila Rahmawati, S.Pd.</h3>
+        <p class="putra-dari">Putri Pertama dari</p>
+        <p class="ortu">Bpk. H. Hendra Kusuma<br>& Ibu Hj. Dewi Lestari</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdown" class="reveal-section">
+    <p class="section-label">Menghitung Hari</p>
+    <h2 class="section-title gold">Menuju Hari Bahagia</h2>
+    <p class="countdown-tagline">Sabtu, 14 Juni 2026 &nbsp;·&nbsp; 08.00 WIB</p>
+    <div class="countdown-wrap">
+      <div class="cd-item" data-tilt>
+        <div class="cd-glow"></div>
+        <div class="cd-num" id="cd-hari">00</div>
+        <div class="cd-lbl">Hari</div>
+        <div class="cd-bar"><span id="bar-hari"></span></div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-item" data-tilt>
+        <div class="cd-glow"></div>
+        <div class="cd-num" id="cd-jam">00</div>
+        <div class="cd-lbl">Jam</div>
+        <div class="cd-bar"><span id="bar-jam"></span></div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-item" data-tilt>
+        <div class="cd-glow"></div>
+        <div class="cd-num" id="cd-menit">00</div>
+        <div class="cd-lbl">Menit</div>
+        <div class="cd-bar"><span id="bar-menit"></span></div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-item" data-tilt>
+        <div class="cd-glow"></div>
+        <div class="cd-num" id="cd-detik">00</div>
+        <div class="cd-lbl">Detik</div>
+        <div class="cd-bar"><span id="bar-detik"></span></div>
+      </div>
+    </div>
+    <p class="countdown-caption" id="countdown-caption"></p>
+  </section>
+
+  <section id="acara" class="reveal-section">
+    <p class="section-label">Rangkaian Acara</p>
+    <h2 class="section-title">Hari Istimewa</h2>
+    <div class="acara-wrap">
+      <div class="acara-3d" data-tilt>
+        <div class="acara-top">
+          <div class="acara-icon">🕌</div>
+          <h3>Akad Nikah</h3>
+        </div>
+        <div class="acara-body">
+          <p class="acara-waktu">Sabtu, 14 Juni 2026</p>
+          <div class="acara-divider"></div>
+          <p class="acara-tempat">Masjid Al-Ikhlas</p>
+          <p class="acara-alamat">Jl. Merdeka No. 12, Jakarta Pusat</p>
+        </div>
+        <a class="btn-maps" href="https://maps.google.com" target="_blank">🗺 Petunjuk Arah</a>
+      </div>
+      <div class="acara-3d" data-tilt>
+        <div class="acara-top">
+          <div class="acara-icon">🥂</div>
+          <h3>Resepsi</h3>
+        </div>
+        <div class="acara-body">
+          <p class="acara-waktu">Sabtu, 14 Juni 2026</p>
+          <p class="acara-jam">11.00 — 15.00 WIB</p>
+          <div class="acara-divider"></div>
+          <p class="acara-tempat">Ballroom Grand Melati</p>
+          <p class="acara-alamat">Jl. Sudirman No. 88, Jakarta Selatan</p>
+        </div>
+        <a class="btn-maps" href="https://maps.google.com" target="_blank">🗺 Petunjuk Arah</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri" class="reveal-section">
+    <p class="section-label">Galeri</p>
+    <h2 class="section-title gold">Momen Berharga</h2>
+    <div class="galeri-3d">
+      <div class="g-item large" data-tilt>
+        <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?w=700&q=90" alt=""/>
+        <div class="g-overlay"><span>✦</span></div>
+      </div>
+      <div class="g-col">
+        <div class="g-item" data-tilt>
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt=""/>
+          <div class="g-overlay"><span>✦</span></div>
+        </div>
+        <div class="g-item" data-tilt>
+          <img src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=400&q=80" alt=""/>
+          <div class="g-overlay"><span>✦</span></div>
+        </div>
+      </div>
+      <div class="g-col">
+        <div class="g-item" data-tilt>
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80" alt=""/>
+          <div class="g-overlay"><span>✦</span></div>
+        </div>
+        <div class="g-item" data-tilt>
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=400&q=80" alt=""/>
+          <div class="g-overlay"><span>✦</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="amplop" class="reveal-section">
+    <p class="section-label">Hadiah</p>
+    <h2 class="section-title">Amplop Digital</h2>
+    <p class="section-sub">Doa restu Anda adalah hadiah terindah bagi kami</p>
+    <div class="amplop-wrap">
+      <div class="amplop-3d" data-tilt>
+        <div class="amp-shine"></div>
+        <div class="amp-bank">BCA</div>
+        <div class="amp-num" id="rek-bca">1234 5678 90</div>
+        <div class="amp-name">a.n. Rizky Pratama</div>
+        <button class="btn-salin" onclick="salinRek('rek-bca', this)">Salin Nomor</button>
+      </div>
+      <div class="amplop-3d" data-tilt>
+        <div class="amp-shine"></div>
+        <div class="amp-bank">Mandiri</div>
+        <div class="amp-num" id="rek-mandiri">0987 6543 21</div>
+        <div class="amp-name">a.n. Nabila Rahmawati</div>
+        <button class="btn-salin" onclick="salinRek('rek-mandiri', this)">Salin Nomor</button>
+      </div>
+      <div class="amplop-3d" data-tilt>
+        <div class="amp-shine"></div>
+        <div class="amp-bank">GoPay</div>
+        <div class="amp-num" id="rek-gopay">0812-3456-7890</div>
+        <div class="amp-name">a.n. Nabila Rahmawati</div>
+        <button class="btn-salin" onclick="salinRek('rek-gopay', this)">Salin Nomor</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="reveal-section">
+    <p class="section-label">Kehadiran</p>
+    <h2 class="section-title gold">Ucapan & RSVP</h2>
+    <p class="section-sub">Kirimkan doa terbaik untuk kami 💌</p>
+    <div class="rsvp-glass" data-tilt>
+      <form onsubmit="kirimUcapan(event)">
+        <input  type="text" id="inp-nama"  placeholder="Nama Lengkap" required/>
+        <textarea id="inp-pesan" placeholder="Ucapan & Doa..."></textarea>
+        <select id="inp-hadir">
+          <option value="">— Konfirmasi Kehadiran —</option>
+          <option value="hadir">✅ Insya Allah Hadir</option>
+          <option value="tidak">❌ Tidak Bisa Hadir</option>
+          <option value="mungkin">🤔 Belum Pasti</option>
+        </select>
+        <button type="submit" class="btn-submit">Kirim Ucapan ✦</button>
+      </form>
+    </div>
+    <div id="ucapan-list"></div>
+  </section>
+
+  <div id="music-player">
+    <button id="music-btn" onclick="toggleMusic()">
+      <span id="music-icon">♪</span>
+    </button>
+    <audio id="bg-music" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg"/>
+    </audio>
+  </div>
+
+  <footer>
+    <div class="footer-ornament">✦ ✦ ✦</div>
+    <p class="footer-names">Rizky <em>&</em> Nabila</p>
+    <p class="footer-date">14 · VI · 2026</p>
+    <p class="footer-caption">Dibuat dengan cinta yang tak terhingga</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
